@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":automergeMinor"],
+  "postUpdateOptions": ["gomodTidy"],
+  "automergeType": "pr",
+  "platformAutomerge": true,
+  "rangeStrategy": "bump",
+  "minimumReleaseAge": "14 days",
+  "prConcurrentLimit": 2,
+  "rebaseWhen": "behind-base-branch",
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["security"],
+    "minimumReleaseAge": "0 days"
+  },
+  "packageRules": [
+    {
+      "description": "mason is a library: raising the go directive forces every consumer onto that Go version",
+      "matchDepTypes": ["golang"],
+      "enabled": false
+    }
+  ]
+}
