@@ -4,7 +4,7 @@ go 1.26.10
 
 require (
 	github.com/daveshanley/vacuum v0.43.0
-	github.com/sergi/go-diff v1.4.0
+	github.com/sergi/go-diff v1.4.5
 	github.com/swaggest/jsonschema-go v0.3.78
 	github.com/swaggest/openapi-go v0.2.59
 	github.com/xeipuuv/gojsonschema v1.2.0
