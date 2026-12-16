@@ -54,6 +54,11 @@ func (r *Reflector) validate() error {
 	// generate the 'recommended' RuleSet
 	recommendedRS := defaultRS.GenerateOpenAPIRecommendedRuleSet()
 
+	// Newer vacuum releases add these rules to the recommended set. APIs built
+	// with mason may use snake_case properties and single-item oneOf schemas.
+	delete(recommendedRS.Rules, rulesets.CamelCasePropertiesRule)
+	delete(recommendedRS.Rules, rulesets.UnnecessaryCombinatorRule)
+
 	// apply the rules in the ruleset to the specification
 	lintingResults := motor.ApplyRulesToRuleSet(
 		&motor.RuleSetExecution{
